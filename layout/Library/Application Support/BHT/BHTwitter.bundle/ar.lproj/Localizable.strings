@@ -208,3 +208,11 @@
 
 "UPLOAD_CUSTOM_VOICE_OPTION_TITLE" = "رفع صوت مخصص";
 "UPLOAD_CUSTOM_VOICE_OPTION_DETAIL_TITLE" = "رفع فيديو مخصص بعد تسجيل المقطع الصوتي بالتغريدة";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "إخفاء علامة التبويب \"لك\"";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "إخفاء علامة التبويب \"لك\" في الجدول الزمني الرئيسي وعرض \"المتابَعون\" دائمًا.";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "استخدام أيقونة تويتر بدلاً من X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "استعادة طائر تويتر الكلاسيكي كأيقونة للتطبيق عبر تحديد أيقونة بديلة تلقائيًا من المضمّنة بالتطبيق.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "تعذّر العثور على أيقونة طائر تويتر في هذه النسخة من التطبيق.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "هذا الجهاز لا يدعم تغيير أيقونة التطبيق.";

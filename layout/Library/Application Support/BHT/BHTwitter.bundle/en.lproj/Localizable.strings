@@ -44,6 +44,9 @@
 "HIDE_TOPICS_OPTION_TITLE" = "Hide topics tweets";
 "HIDE_TOPICS_OPTION_DETAIL_TITLE" = "Remove all topics tweets from the timeline.";
 
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Hide \"For you\" tab";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Hide the \"For you\" tab on the Home timeline and always show the \"Following\" feed.";
+
 "HIDE_WHO_FOLLOW_OPTION" = "Hide Who to follow section";
 "HIDE_WHO_FOLLOW_OPTION_DETAIL_TITLE" = "Hide Who to follow section in Profiles";
 
@@ -200,6 +203,11 @@
 "APP_ICON_DETAIL_TITLE" = "Choose an exclusive app icon for your device. Change it any time. (Works just for JB and TrollStore users)";
 "APP_ICON_NAV_TITLE" = "App icon";
 "APP_ICON_HEADER_TITLE" = "Choose a custom app icon for your device’s home screen. Change it any time.";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Use Twitter icon instead of X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Restore the classic Twitter bird as the app icon by automatically selecting a Twitter alternate icon shipped with the app.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "Could not find a Twitter bird alternate icon in this build of the app.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "This device does not support changing the app icon.";
 
 "FFMPEG_DOWNLOAD_OPTION_TITLE" = "Download using FFmpeg";
 

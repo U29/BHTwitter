@@ -259,6 +259,47 @@
 + (BOOL)customVoice {
     return [[NSUserDefaults standardUserDefaults] boolForKey:@"custom_voice_upload"];
 }
++ (BOOL)hideForYouTab {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:@"hide_for_you_tab"];
+}
++ (BOOL)restoreTwitterIcon {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:@"restore_twitter_icon"];
+}
++ (NSString * _Nullable)findTwitterAlternateIconName {
+    NSDictionary *CFBundleIcons = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIcons"];
+    NSDictionary *CFBundleAlternateIcons = CFBundleIcons[@"CFBundleAlternateIcons"];
+    if (![CFBundleAlternateIcons isKindOfClass:[NSDictionary class]] || CFBundleAlternateIcons.count == 0) {
+        return nil;
+    }
+
+    // Known Twitter bird alternate icon identifiers shipped by
+    // recent X/Twitter app builds. Try the exact names first.
+    NSArray<NSString *> *knownTwitterIconKeys = @[
+        @"AppIcon-Twitter", @"AppIcon_Twitter", @"AppIconTwitter",
+        @"AppIcon-OG", @"AppIcon_OG", @"AppIconOG", @"OGAppIcon",
+        @"TwitterAppIcon", @"AppIcon-Classic", @"AppIconClassic",
+    ];
+    for (NSString *key in knownTwitterIconKeys) {
+        if (CFBundleAlternateIcons[key] != nil) {
+            return key;
+        }
+    }
+
+    // Fallback: fuzzy-match any alternate icon whose identifier
+    // mentions twitter / bird / classic / og.
+    for (NSString *name in CFBundleAlternateIcons.allKeys) {
+        NSString *lower = name.lowercaseString;
+        if ([lower containsString:@"twitter"] ||
+            [lower containsString:@"bird"] ||
+            [lower containsString:@"classic"] ||
+            [lower containsString:@"-og"] ||
+            [lower containsString:@"_og"] ||
+            [lower hasSuffix:@"og"]) {
+            return name;
+        }
+    }
+    return nil;
+}
 + (UIViewController *)BHTSettingsWithAccount:(TFNTwitterAccount *)twAccount {
     SettingsViewController *pref = [[SettingsViewController alloc] initWithTwitterAccount:twAccount];
     [pref.navigationItem setTitleView:[objc_getClass("TFNTitleView") titleViewWithTitle:@"BHTwitter" subtitle:twAccount.displayUsername]];

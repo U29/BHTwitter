@@ -182,3 +182,11 @@
 
 "PEOPLE_WHO_CONTRIBUTED_SECTION_HEADER_TITLE" = "Люди, которые внесли свой вклад";
 
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Скрыть вкладку «Для вас»";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Скрывает вкладку «Для вас» в Главной ленте и всегда показывает «Подписки».";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Использовать иконку Twitter вместо X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Восстанавливает классическую синюю птицу Twitter, автоматически выбирая подходящую альтернативную иконку из встроенных в приложение.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "В этой сборке приложения не найдена альтернативная иконка с птицей Twitter.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "Это устройство не поддерживает смену иконки приложения.";
+

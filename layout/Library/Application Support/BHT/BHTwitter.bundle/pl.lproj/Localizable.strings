@@ -208,3 +208,11 @@
 
 "UPLOAD_CUSTOM_VOICE_OPTION_TITLE" = "Wyślij niestandardowy głos";
 "UPLOAD_CUSTOM_VOICE_OPTION_DETAIL_TITLE" = "Wyślij własne wideo po nagraniu głosu w poście.";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Ukryj zakładkę \"Dla Ciebie\"";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Ukrywa zakładkę \"Dla Ciebie\" na osi czasu i zawsze pokazuje \"Obserwowane\".";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Użyj ikony Twittera zamiast X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Przywraca klasyczną ikonę ptaszka Twittera, automatycznie wybierając dołączoną do aplikacji ikonę alternatywną.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "Nie znaleziono alternatywnej ikony ptaszka Twittera w tej wersji aplikacji.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "To urządzenie nie obsługuje zmiany ikony aplikacji.";

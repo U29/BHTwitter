@@ -140,4 +140,12 @@
 
 "PEOPLE_WHO_CONTRIBUTED_SECTION_HEADER_TITLE" = "Orang-orang yang telah berkontribusi";
 
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Sembunyikan tab \"Untuk Anda\"";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Menyembunyikan tab \"Untuk Anda\" pada Beranda dan selalu menampilkan \"Mengikuti\".";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Gunakan ikon Twitter daripada X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Kembalikan ikon burung Twitter klasik dengan memilih ikon alternatif yang tersedia di aplikasi secara otomatis.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "Tidak menemukan ikon burung Twitter pada versi aplikasi ini.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "Perangkat ini tidak mendukung penggantian ikon aplikasi.";
+
 

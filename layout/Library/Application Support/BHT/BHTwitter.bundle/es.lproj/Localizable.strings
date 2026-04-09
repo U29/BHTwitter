@@ -207,3 +207,11 @@
 
 "UPLOAD_CUSTOM_VOICE_OPTION_TITLE" = "Subir voz personalizada";
 "UPLOAD_CUSTOM_VOICE_OPTION_DETAIL_TITLE" = "Subir vídeo personalizado después de grabar una voz en el puesto";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Ocultar pestaña \"Para ti\"";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Oculta la pestaña \"Para ti\" en el timeline principal y muestra siempre \"Siguiendo\".";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Usar icono de Twitter en lugar de X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Restaura el clásico pájaro de Twitter como icono de la app seleccionando automáticamente un icono alternativo incluido.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "No se encontró un icono alternativo del pájaro de Twitter en esta versión de la app.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "Este dispositivo no permite cambiar el icono de la aplicación.";

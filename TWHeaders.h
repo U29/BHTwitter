@@ -123,6 +123,20 @@ static NSString *_lastCopiedURL;
 @property(copy, nonatomic) NSArray *tabViews;
 @end
 
+// MARK: Home timeline For You / Following tab switcher
+@interface THFHomeTimelineContainerViewController : UIViewController
+@end
+
+@interface TFNScrollingSegmentedViewController : UIViewController
+- (NSInteger)pagingViewController:(id)arg1 numberOfPagesInSection:(NSInteger)arg2;
+- (NSInteger)selectedIndex;
+- (NSInteger)initialSelectedIndex;
+- (id)pagingViewController:(id)arg1 viewControllerAtIndexPath:(NSIndexPath *)arg2;
+@end
+
+@interface TFNScrollingHorizontalLabelView : UIView
+@end
+
 @interface T1GenericSettingsViewController: UIViewController
 @property (nonatomic, strong) TFNItemsDataViewControllerBackingStore *backingStore;
 @property (nonatomic, strong) NSArray *sections;

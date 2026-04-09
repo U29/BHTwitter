@@ -178,3 +178,11 @@
 "DEVELOPER_SECTION_HEADER_TITLE" = "开发者";
 
 "PEOPLE_WHO_CONTRIBUTED_SECTION_HEADER_TITLE" = "做出贡献的人";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "隐藏「为你推荐」标签";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "隐藏主时间线上的「为你推荐」标签，并始终显示「关注中」。";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "使用 Twitter 图标替代 X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "自动选择应用内附带的 Twitter 替代图标，将图标恢复为经典的 Twitter 小鸟。";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "在此版本的应用中未找到 Twitter 小鸟替代图标。";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "此设备不支持更换应用图标。";

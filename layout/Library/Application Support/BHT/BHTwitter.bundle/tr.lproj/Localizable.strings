@@ -207,3 +207,11 @@
 
 "UPLOAD_CUSTOM_VOICE_OPTION_TITLE" = "Özel ses yükleyin";
 "UPLOAD_CUSTOM_VOICE_OPTION_DETAIL_TITLE" = "Gönderide bir ses kaydettikten sonra özel video yükleyin";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "\"Sizin için\" sekmesini gizle";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Ana zaman tünelindeki \"Sizin için\" sekmesini gizler ve her zaman \"Takip edilen\" sekmesini gösterir.";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "X yerine Twitter simgesini kullan";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Uygulamayla birlikte gelen alternatif Twitter kuş simgesini otomatik olarak seçerek klasik Twitter simgesini geri yükler.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "Uygulamanın bu sürümünde alternatif Twitter kuş simgesi bulunamadı.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "Bu cihaz uygulama simgesinin değiştirilmesini desteklemiyor.";

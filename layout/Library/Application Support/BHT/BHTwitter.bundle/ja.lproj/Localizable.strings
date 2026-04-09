@@ -44,6 +44,9 @@
 "HIDE_TOPICS_OPTION_TITLE" = "トピックを非表示";
 "HIDE_TOPICS_OPTION_DETAIL_TITLE" = "タイムラインから全てのトピックを非表示にします。";
 
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "「おすすめ」タブを非表示";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "ホームタイムラインの「おすすめ」タブを非表示にし、常に「フォロー中」を表示します。";
+
 "HIDE_WHO_FOLLOW_OPTION" = "おすすめアカウントを非表示";
 "HIDE_WHO_FOLLOW_OPTION_DETAIL_TITLE" = "プロフィールから「おすすめアカウント」を非表示にします。";
 
@@ -199,6 +202,11 @@
 "APP_ICON_DETAIL_TITLE" = "アプリアイコンを選択してください。いつでも変更できます。(脱獄/TrollStoreユーザーのみ利用可能)";
 "APP_ICON_NAV_TITLE" = "アプリアイコン";
 "APP_ICON_HEADER_TITLE" = "アプリアイコンを選択してください。いつでも変更できます。";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "アプリアイコンをXではなくTwitterにする";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "アプリに同梱されているTwitterの青い鳥アイコンを自動的に選択して、クラシックなTwitterアイコンに戻します。";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "このバージョンのアプリにはTwitterの青い鳥アイコンが見つかりませんでした。";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "このデバイスではアプリアイコンを変更できません。";
 
 "FFMPEG_DOWNLOAD_OPTION_TITLE" = "FFmpegを使用してダウンロード";
 

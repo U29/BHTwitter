@@ -57,5 +57,8 @@
 + (BOOL)dmReplyLater;
 + (BOOL)mediaUpload4k;
 + (BOOL)customVoice;
++ (BOOL)hideForYouTab;
++ (BOOL)restoreTwitterIcon;
++ (NSString * _Nullable)findTwitterAlternateIconName;
 @end
 

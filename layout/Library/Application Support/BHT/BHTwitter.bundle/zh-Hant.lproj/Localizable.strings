@@ -207,3 +207,11 @@
 
 "UPLOAD_CUSTOM_VOICE_OPTION_TITLE" = "上傳自訂語音";
 "UPLOAD_CUSTOM_VOICE_OPTION_DETAIL_TITLE" = "在貼文中錄製語音後上傳自訂影片";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "隱藏「為你推薦」分頁";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "隱藏主時間軸上的「為你推薦」分頁，並始終顯示「跟隨中」。";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "使用 Twitter 圖示而非 X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "自動選擇應用程式內建的 Twitter 替代圖示，將圖示還原為經典的 Twitter 小鳥。";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "在此版本的應用程式中找不到 Twitter 小鳥替代圖示。";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "此裝置不支援更換應用程式圖示。";

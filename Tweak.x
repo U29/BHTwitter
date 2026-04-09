@@ -5,6 +5,50 @@
 #import "MobileCoreServices/MobileCoreServices.h"
 #import "MobileCoreServices/UTCoreTypes.h"
 
+// MARK: Twitter (bird) alternate icon restore helper
+// Applies the classic Twitter bird alternate icon when the user
+// has opted in to swap X back to Twitter.
+static void BH_applyTwitterAlternateIconIfNeeded(void) {
+    if (![BHTManager restoreTwitterIcon]) {
+        return;
+    }
+    if (![[UIApplication sharedApplication] supportsAlternateIcons]) {
+        return;
+    }
+    NSString *target = [BHTManager findTwitterAlternateIconName];
+    if (target == nil) {
+        return;
+    }
+    NSString *current = [[UIApplication sharedApplication] alternateIconName];
+    if ([current isEqualToString:target]) {
+        return;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[UIApplication sharedApplication] setAlternateIconName:target completionHandler:^(NSError * _Nullable error) {
+            if (error != nil) {
+                NSLog(@"[BHTwitter] Failed to restore Twitter icon (%@): %@", target, error.localizedDescription);
+            }
+        }];
+    });
+}
+
+// Walks the parent VC chain looking for the Home timeline container so
+// the For-You segmented hooks only kick in on the Home tab.
+static BOOL BH_isHomeTimelineSegmentedVC(UIViewController *vc) {
+    Class homeContainerClass = objc_getClass("THFHomeTimelineContainerViewController");
+    if (homeContainerClass == nil) {
+        return NO;
+    }
+    UIViewController *parent = vc.parentViewController;
+    while (parent != nil) {
+        if ([parent isKindOfClass:homeContainerClass]) {
+            return YES;
+        }
+        parent = parent.parentViewController;
+    }
+    return NO;
+}
+
 static UIFont * _Nullable TAEStandardFontGroupReplacement(UIFont *self, SEL _cmd, CGFloat arg1, CGFloat arg2) {
     BH_BaseImp orig  = originalFontsIMP[NSStringFromSelector(_cmd)].pointerValue;
     NSUInteger nArgs = [[self class] instanceMethodSignatureForSelector:_cmd].numberOfArguments;
@@ -57,6 +101,7 @@ static void batchSwizzlingOnClass(Class cls, NSArray<NSString*>*origSelectors, I
         [[NSUserDefaults standardUserDefaults] setBool:true forKey:@"custom_voice_upload"];
     }
     [BHTManager cleanCache];
+    BH_applyTwitterAlternateIconIfNeeded();
     return true;
 }
 
@@ -109,6 +154,59 @@ static void batchSwizzlingOnClass(Class cls, NSArray<NSString*>*origSelectors, I
         if ([hiddenBars containsObject:tabView.scribePage]) {
             [tabView setHidden:true];
         }
+    }
+}
+%end
+
+// MARK: Hide "For you" tab on the Home timeline
+// Force the scrolling segmented controller that hosts
+// [For you | Following] to only present the Following page.
+%hook TFNScrollingSegmentedViewController
+- (NSInteger)pagingViewController:(id)arg1 numberOfPagesInSection:(NSInteger)arg2 {
+    if ([BHTManager hideForYouTab] && BH_isHomeTimelineSegmentedVC(self)) {
+        return 1;
+    }
+    return %orig;
+}
+- (NSInteger)selectedIndex {
+    if ([BHTManager hideForYouTab] && BH_isHomeTimelineSegmentedVC(self)) {
+        return 1;
+    }
+    return %orig;
+}
+- (NSInteger)initialSelectedIndex {
+    if ([BHTManager hideForYouTab] && BH_isHomeTimelineSegmentedVC(self)) {
+        return 1;
+    }
+    return %orig;
+}
+- (id)pagingViewController:(id)arg1 viewControllerAtIndexPath:(NSIndexPath *)arg2 {
+    if ([BHTManager hideForYouTab] && BH_isHomeTimelineSegmentedVC(self)) {
+        return %orig(arg1, [NSIndexPath indexPathForRow:1 inSection:0]);
+    }
+    return %orig;
+}
+%end
+
+%hook TFNScrollingHorizontalLabelView
+- (void)layoutSubviews {
+    %orig;
+    if (![BHTManager hideForYouTab]) {
+        return;
+    }
+    // Only hide the label strip when it belongs to the Home timeline
+    // container, so other scrolling segmented label views are unaffected.
+    Class homeContainerClass = objc_getClass("THFHomeTimelineContainerViewController");
+    if (homeContainerClass == nil) {
+        return;
+    }
+    UIResponder *responder = self.nextResponder;
+    while (responder != nil) {
+        if ([responder isKindOfClass:homeContainerClass]) {
+            self.hidden = YES;
+            return;
+        }
+        responder = responder.nextResponder;
     }
 }
 %end

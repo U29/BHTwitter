@@ -183,6 +183,8 @@ static UIFont *TwitterChirpFont(TwitterFontStyle style) {
 
         PSSpecifier *mediaUpload4k = [self newSwitchCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"MEDIA_UPLOAD_4K_ENABLED_OPTION_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"MEDIA_UPLOAD_4K_ENABLED_OPTION_DETAIL_TITLE"] key:@"media_upload_4k_enabled" defaultValue:false changeAction:nil];
 
+        PSSpecifier *hideForYouTab = [self newSwitchCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_FOR_YOU_TAB_OPTION_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE"] key:@"hide_for_you_tab" defaultValue:false changeAction:nil];
+
         PSSpecifier *hideTopics = [self newSwitchCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_TOPICS_OPTION_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_TOPICS_OPTION_DETAIL_TITLE"] key:@"hide_topics" defaultValue:false changeAction:nil];
         
         PSSpecifier *hideWhoToFollow = [self newSwitchCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_WHO_FOLLOW_OPTION"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"HIDE_WHO_FOLLOW_OPTION_DETAIL_TITLE"] key:@"hide_who_to_follow" defaultValue:false changeAction:nil];
@@ -231,6 +233,8 @@ static UIFont *TwitterChirpFont(TwitterFontStyle style) {
         PSSpecifier *appTheme = [self newButtonCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"THEME_OPTION_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"THEME_OPTION_DETAIL_TITLE"] dynamicRule:nil action:@selector(showThemeViewController:)];
         
         PSSpecifier *appIcon = [self newButtonCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"APP_ICON_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"APP_ICON_DETAIL_TITLE"] dynamicRule:nil action:@selector(showBHAppIconViewController:)];
+
+        PSSpecifier *restoreTwitterIcon = [self newSwitchCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"RESTORE_TWITTER_ICON_OPTION_TITLE"] detailTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE"] key:@"restore_twitter_icon" defaultValue:false changeAction:@selector(restoreTwitterIconChanged:)];
         
         PSSpecifier *customTabBarVC = [self newButtonCellWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"CUSTOM_TAB_BAR_OPTION_TITLE"] detailTitle:nil dynamicRule:nil action:@selector(showCustomTabBarVC:)];
         
@@ -274,6 +278,7 @@ static UIFont *TwitterChirpFont(TwitterFontStyle style) {
             customVoice,
             dmReplyLater,
             mediaUpload4k,
+            hideForYouTab,
             hideTopics,
             hideWhoToFollow,
             hideTopicsToFollow,
@@ -303,6 +308,7 @@ static UIFont *TwitterChirpFont(TwitterFontStyle style) {
             hidePremiumOffer,
             appTheme,
             appIcon,
+            restoreTwitterIcon,
             customTabBarVC,
             
             layoutSection, // 2
@@ -538,6 +544,36 @@ static UIFont *TwitterChirpFont(TwitterFontStyle style) {
         [appIconVC.navigationItem setTitleView:[objc_getClass("TFNTitleView") titleViewWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"APP_ICON_NAV_TITLE"] subtitle:self.twAccount.displayUsername]];
     }
     [self.navigationController pushViewController:appIconVC animated:true];
+}
+- (void)restoreTwitterIconChanged:(UISwitch *)sender {
+    if (!sender.isOn) {
+        return;
+    }
+    if (![[UIApplication sharedApplication] supportsAlternateIcons]) {
+        [self presentRestoreTwitterIconAlertWithKey:@"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE"];
+        return;
+    }
+    NSString *target = [BHTManager findTwitterAlternateIconName];
+    if (target == nil) {
+        [self presentRestoreTwitterIconAlertWithKey:@"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE"];
+        return;
+    }
+    NSString *current = [[UIApplication sharedApplication] alternateIconName];
+    if ([current isEqualToString:target]) {
+        return;
+    }
+    [[UIApplication sharedApplication] setAlternateIconName:target completionHandler:^(NSError * _Nullable error) {
+        if (error != nil) {
+            NSLog(@"[BHTwitter] Failed to restore Twitter icon (%@): %@", target, error.localizedDescription);
+        }
+    }];
+}
+- (void)presentRestoreTwitterIconAlertWithKey:(NSString *)messageKey {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"BHTwitter"
+                                                                   message:[[BHTBundle sharedBundle] localizedStringForKey:messageKey]
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:[[BHTBundle sharedBundle] localizedStringForKey:@"OK_BUTTON_TITLE"] style:UIAlertActionStyleCancel handler:nil]];
+    [self presentViewController:alert animated:true completion:nil];
 }
 - (void)showURLHostSelectionViewController:(PSSpecifier *)specifier {
     UITableViewCell *specifierCell = [specifier propertyForKey:PSTableCellKey];

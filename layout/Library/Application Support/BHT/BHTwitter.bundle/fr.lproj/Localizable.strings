@@ -192,3 +192,11 @@
 "CUSTOM_DIRECT_BACKGROUND_ALERT_OPTION_1" = "Définir une image comme arrière-plan";
 "CUSTOM_DIRECT_BACKGROUND_ALERT_OPTION_2" = "Définir une couleur comme arrière-plan";
 "CUSTOM_DIRECT_BACKGROUND_ALERT_OPTION_3" = "Réinitialiser par défaut";
+
+"HIDE_FOR_YOU_TAB_OPTION_TITLE" = "Masquer l'onglet \"Pour vous\"";
+"HIDE_FOR_YOU_TAB_OPTION_DETAIL_TITLE" = "Masque l'onglet \"Pour vous\" sur la timeline d'accueil et affiche toujours \"Abonnements\".";
+
+"RESTORE_TWITTER_ICON_OPTION_TITLE" = "Utiliser l'icône Twitter au lieu de X";
+"RESTORE_TWITTER_ICON_OPTION_DETAIL_TITLE" = "Restaure le classique oiseau Twitter comme icône de l'app en sélectionnant automatiquement une icône alternative livrée avec l'app.";
+"RESTORE_TWITTER_ICON_NOT_FOUND_MESSAGE" = "Impossible de trouver une icône alternative de l'oiseau Twitter dans cette version de l'application.";
+"RESTORE_TWITTER_ICON_UNSUPPORTED_MESSAGE" = "Cet appareil ne prend pas en charge le changement d'icône de l'application.";
